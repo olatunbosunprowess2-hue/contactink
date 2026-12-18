@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User, ArrowRight, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
+import { isDemoMode, demoSignIn, demoSignUp } from '@/lib/demo-auth';
 import { cn } from '@/lib/utils';
 
 export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
@@ -23,6 +24,19 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
         setError(null);
 
         try {
+
+            if (isDemoMode) {
+
+                if (isLogin) demoSignIn(formData.email, formData.password);
+
+                else demoSignUp(formData.email, formData.password, formData.fullName, formData.username);
+
+                onSuccess();
+
+                return;
+
+            }
+
             if (isLogin) {
                 const { error } = await supabase.auth.signInWithPassword({
                     email: formData.email,
@@ -71,6 +85,8 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                     <p className="text-zinc-400">
                         {isLogin ? 'Sign in to manage your identities' : 'Create your first digital identity'}
                     </p>
+
+                    {isDemoMode && <p className="text-xs text-zinc-400 mt-2">Demo mode — your account is saved on this device.</p>}
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">

@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import ShareModal from '@/components/dashboard/ShareModal';
+import { isDemoMode, getDemoUser, getDemoProfiles, saveDemoProfiles } from '@/lib/demo-auth';
 
 export default function DashboardPage() {
     const router = useRouter();
@@ -17,6 +18,12 @@ export default function DashboardPage() {
 
     useEffect(() => {
         const loadProfiles = async () => {
+            if (isDemoMode) {
+                if (!getDemoUser()) { router.push('/onboarding'); return; }
+                setProfiles(getDemoProfiles());
+                setLoading(false);
+                return;
+            }
             const { data: { user } } = await supabase.auth.getUser();
             if (!user) {
                 router.push('/onboarding');
@@ -116,7 +123,8 @@ export default function DashboardPage() {
                                         e.stopPropagation();
                                         if (confirm("Are you sure you want to delete this profile?")) {
                                             try {
-                                                await api.deleteProfile(profile.id);
+                                                if (isDemoMode) saveDemoProfiles(profiles.filter(p => p.id !== profile.id));
+                                                else await api.deleteProfile(profile.id);
                                                 setProfiles(profiles.filter(p => p.id !== profile.id));
                                             } catch (err) {
                                                 alert("Failed to delete profile");
