@@ -106,6 +106,11 @@ export function useStore() {
             education: '#10b981',
             creator: '#ec4899',
             other: '#8b5cf6',
+            dating: '#f43f5e',
+            social: '#0ea5e9',
+            music: '#8b5cf6',
+            gamer: '#6366f1',
+            developer: '#27272a',
         };
 
         // Pre-populated starter blocks based on profile type
@@ -132,6 +137,25 @@ export function useStore() {
                 { id: generateId(), type: 'url', label: 'YouTube', value: '', privacy: 'global', isHidden: false },
             ],
             other: [],
+            dating: [
+                { id: generateId(), type: 'social', label: 'Instagram', value: '', privacy: 'global', isHidden: false },
+            ],
+            social: [
+                { id: generateId(), type: 'social', label: 'Instagram', value: '', privacy: 'global', isHidden: false },
+                { id: generateId(), type: 'whatsapp', label: 'WhatsApp', value: '', privacy: 'global', isHidden: false },
+            ],
+            music: [
+                { id: generateId(), type: 'url', label: 'Spotify', value: '', privacy: 'global', isHidden: false },
+                { id: generateId(), type: 'url', label: 'SoundCloud', value: '', privacy: 'global', isHidden: false },
+            ],
+            gamer: [
+                { id: generateId(), type: 'social', label: 'Discord', value: '', privacy: 'global', isHidden: false },
+                { id: generateId(), type: 'text', label: 'Gamertag', value: '', privacy: 'global', isHidden: false },
+            ],
+            developer: [
+                { id: generateId(), type: 'url', label: 'GitHub', value: '', privacy: 'global', isHidden: false },
+                { id: generateId(), type: 'email', label: 'Email', value: '', privacy: 'global', isHidden: false },
+            ],
         };
 
         const link: PrivyLink = {

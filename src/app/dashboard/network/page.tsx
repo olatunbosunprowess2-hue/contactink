@@ -66,7 +66,7 @@ export default function MyNetworkPage() {
                         placeholder="Search names, notes, tags..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                        className="w-full bg-white border border-zinc-200 rounded-xl py-3 pl-12 pr-4 text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
                     />
                 </div>
             </div>
@@ -74,8 +74,8 @@ export default function MyNetworkPage() {
             {loading ? (
                 <div className="text-zinc-500">Loading network...</div>
             ) : filteredContacts.length === 0 ? (
-                <div className="text-center py-20 border border-dashed border-zinc-800 rounded-3xl bg-zinc-900/20">
-                    <div className="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="text-center py-20 border border-dashed border-zinc-200 rounded-3xl bg-white/20">
+                    <div className="w-16 h-16 bg-zinc-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <User size={32} className="text-zinc-400" />
                     </div>
                     <h3 className="text-xl font-bold mb-2">Your network is empty</h3>
@@ -91,11 +91,11 @@ export default function MyNetworkPage() {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-4 flex items-center gap-4 hover:bg-zinc-900/80 transition-colors group"
+                            className="bg-white/40 border border-zinc-200 rounded-2xl p-4 flex items-center gap-4 hover:bg-white/80 transition-colors group"
                         >
                             {/* Avatar */}
                             <div className={cn(
-                                "w-16 h-16 rounded-xl flex-shrink-0 flex items-center justify-center text-white font-bold text-xl overflow-hidden",
+                                "w-16 h-16 rounded-xl flex-shrink-0 flex items-center justify-center text-zinc-900 font-bold text-xl overflow-hidden",
                                 item.contact_profiles.type === 'business' ? "bg-blue-600" : "bg-purple-600"
                             )}>
                                 {item.contact_profiles.avatar_url ? (
@@ -109,7 +109,7 @@ export default function MyNetworkPage() {
                             <div className="flex-1 min-w-0">
                                 <h3 className="text-lg font-bold truncate">{item.contact_profiles.title}</h3>
                                 <p className="text-zinc-400 text-sm truncate flex items-center gap-2">
-                                    <span className="capitalize bg-zinc-800 px-2 py-0.5 rounded text-xs">
+                                    <span className="capitalize bg-zinc-100 px-2 py-0.5 rounded text-xs">
                                         {item.contact_profiles.type}
                                     </span>
                                     {item.notes && <span>• {item.notes}</span>}
@@ -120,7 +120,7 @@ export default function MyNetworkPage() {
                             <div className="flex gap-2">
                                 <Link
                                     href={`/u/${item.contact_profiles.slug}`}
-                                    className="p-3 bg-white/5 hover:bg-white/10 rounded-xl text-zinc-400 hover:text-white transition-colors"
+                                    className="p-3 bg-white/5 hover:bg-white/10 rounded-xl text-zinc-400 hover:text-zinc-900 transition-colors"
                                 >
                                     <ExternalLink size={20} />
                                 </Link>

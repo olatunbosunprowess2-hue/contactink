@@ -5,7 +5,7 @@ import { User, GraduationCap, MoreHorizontal, Check, Plus, X } from 'lucide-reac
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LinkType } from '@/lib/types';
-import { ProfileSetupData } from '@/app/onboarding/page';
+import { ProfileSetupData } from '@/lib/types';
 
 const USE_CASES = [
     {
@@ -46,7 +46,7 @@ const USE_CASES = [
         icon: User, // TODO: Use better icon
         color: 'slate',
         accent: 'bg-slate-500/20 text-slate-400 border-slate-500/50',
-        selectedAccent: 'bg-slate-500 text-white border-slate-500'
+        selectedAccent: 'bg-slate-500 text-zinc-900 border-slate-500'
     },
     {
         id: 'dating' as LinkType,
@@ -115,7 +115,7 @@ export default function UseCaseSelector({ profiles, onProfilesChange, onNext }: 
                                 "flex items-center gap-2 px-4 py-2.5 rounded-full border transition-all duration-300",
                                 count > 0
                                     ? uc.selectedAccent
-                                    : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:bg-zinc-800"
+                                    : "bg-white border-zinc-200 text-zinc-400 hover:border-zinc-300 hover:bg-zinc-100"
                             )}
                         >
                             <Icon size={16} />
@@ -146,7 +146,7 @@ export default function UseCaseSelector({ profiles, onProfilesChange, onNext }: 
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.9 }}
                                 className={cn(
-                                    "relative p-4 rounded-2xl border bg-black/50 group",
+                                    "relative p-4 rounded-2xl border bg-white/70 group",
                                     uc?.color === 'blue' && "border-blue-500/30 shadow-[0_0_15px_-5px_rgba(59,130,246,0.3)]",
                                     uc?.color === 'emerald' && "border-emerald-500/30 shadow-[0_0_15px_-5px_rgba(16,185,129,0.3)]",
                                     uc?.color === 'purple' && "border-purple-500/30 shadow-[0_0_15px_-5px_rgba(168,85,247,0.3)]",
@@ -190,7 +190,7 @@ export default function UseCaseSelector({ profiles, onProfilesChange, onNext }: 
                         className="px-8 py-3 rounded-full bg-white text-black font-semibold hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
                     >
                         Continue
-                        <div className="w-5 h-5 rounded-full bg-black text-white flex items-center justify-center text-xs">
+                        <div className="w-5 h-5 rounded-full bg-white text-zinc-900 flex items-center justify-center text-xs">
                             {profiles.length}
                         </div>
                     </button>

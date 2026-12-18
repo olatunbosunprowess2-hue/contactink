@@ -35,6 +35,7 @@ CREATE TABLE contact_profiles (
   
   -- Settings
   is_active BOOLEAN DEFAULT true,
+  visibility visibility_status NOT NULL DEFAULT 'public',
   is_default BOOLEAN DEFAULT false, -- If true, this is the main QR code
   
   created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -80,15 +81,16 @@ ALTER TABLE saved_contacts ENABLE ROW LEVEL SECURITY;
 -- Users:
 CREATE POLICY "Users receive access to own record" ON users FOR SELECT USING (auth.uid() = id);
 CREATE POLICY "Users can update own record" ON users FOR UPDATE USING (auth.uid() = id);
--- Allow public to view basic user info (needed for finding handles)
-CREATE POLICY "Public handle lookup" ON users FOR SELECT USING (true);
+-- No public SELECT on users: that would expose every user's email.
+-- Public handle/profile lookup goes through contact_profiles (active only)
+-- and content_blocks (visible only) below. Never add USING (true) here.
 
 
 -- Profiles:
 -- 1. Owner full access
 CREATE POLICY "Owner manage profiles" ON contact_profiles FOR ALL USING (auth.uid() = user_id);
 -- 2. Public view (if active)
-CREATE POLICY "Public view profiles" ON contact_profiles FOR SELECT USING (is_active = true);
+CREATE POLICY "Public view profiles" ON contact_profiles FOR SELECT USING (is_active = true AND visibility = 'public');
 
 -- Content Blocks:
 -- 1. Owner full access
@@ -98,7 +100,7 @@ CREATE POLICY "Owner manage blocks" ON content_blocks FOR ALL USING (
 -- 2. Public view
 CREATE POLICY "Public view blocks" ON content_blocks FOR SELECT USING (
   is_visible = true AND
-  EXISTS (SELECT 1 FROM contact_profiles WHERE id = content_blocks.profile_id AND is_active = true)
+  EXISTS (SELECT 1 FROM contact_profiles WHERE id = content_blocks.profile_id AND is_active = true AND visibility = 'public')
 );
 
 -- Saved Contacts:

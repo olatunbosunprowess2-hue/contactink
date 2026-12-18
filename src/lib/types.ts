@@ -1,4 +1,4 @@
-// Core Data Types for Numberink (Product Bible v2.0)
+// Core Data Types for ContactInk (Product Bible v2.0)
 // Basic types used across the app
 export interface ProfileSetupData {
     id: string; // Temporary ID for UI

@@ -60,7 +60,7 @@ export default function DashboardPage() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
-                        className="group relative bg-zinc-900/50 border border-zinc-800 rounded-3xl overflow-hidden hover:border-zinc-700 transition-colors"
+                        className="group relative bg-white/50 border border-zinc-200 rounded-3xl overflow-hidden hover:border-zinc-300 transition-colors"
                     >
                         {/* Card Header with Theme Color */}
                         <div className={cn("h-32 w-full bg-gradient-to-br opacity-50",
@@ -71,14 +71,14 @@ export default function DashboardPage() {
 
                         <div className="p-6 relative">
                             {/* Profile Icon */}
-                            <div className="absolute -top-10 left-6 p-4 rounded-2xl bg-black border border-zinc-800 shadow-xl">
-                                <User size={32} className="text-white" />
+                            <div className="absolute -top-10 left-6 p-4 rounded-2xl bg-white border border-zinc-200 shadow-xl">
+                                <User size={32} className="text-zinc-900" />
                             </div>
 
                             <div className="mt-8">
                                 <h3 className="text-xl font-bold mb-1">{profile.title}</h3>
                                 <div className="flex items-center gap-2 text-sm text-zinc-500 mb-4">
-                                    <span className="capitalize px-2 py-0.5 rounded-md bg-zinc-800 border border-zinc-700 text-xs">
+                                    <span className="capitalize px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-300 text-xs">
                                         {profile.type}
                                     </span>
                                     <span>•</span>
@@ -90,8 +90,8 @@ export default function DashboardPage() {
                             </div>
 
                             {/* Actions Row */}
-                            <div className="flex gap-2 mt-6 pt-6 border-t border-zinc-800">
-                                <button className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium transition-colors">
+                            <div className="flex gap-2 mt-6 pt-6 border-t border-zinc-200">
+                                <button className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-700 text-sm font-medium transition-colors">
                                     <Edit2 size={16} />
                                     Edit
                                 </button>
@@ -134,8 +134,8 @@ export default function DashboardPage() {
                 ))}
 
                 {/* Create New Card (Empty State) */}
-                <button className="group relative h-full min-h-[300px] flex flex-col items-center justify-center gap-4 bg-zinc-900/20 border border-dashed border-zinc-800 rounded-3xl hover:bg-zinc-900/50 hover:border-zinc-700 transition-all">
-                    <div className="p-4 rounded-full bg-zinc-800 group-hover:scale-110 transition-transform">
+                <button className="group relative h-full min-h-[300px] flex flex-col items-center justify-center gap-4 bg-white/20 border border-dashed border-zinc-200 rounded-3xl hover:bg-white/50 hover:border-zinc-300 transition-all">
+                    <div className="p-4 rounded-full bg-zinc-100 group-hover:scale-110 transition-transform">
                         <Plus size={32} className="text-zinc-400" />
                     </div>
                     <p className="font-semibold text-zinc-400">Create New Profile</p>

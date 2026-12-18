@@ -50,9 +50,9 @@ export default function PeepHoleModal({ isOpen, onClose }: PeepHoleModalProps) {
                         exit={{ opacity: 0, y: 50, scale: 0.95 }}
                         className="fixed inset-x-4 bottom-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-lg z-50"
                     >
-                        <div className="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden">
+                        <div className="bg-white border border-zinc-200 rounded-3xl overflow-hidden">
                             {/* Header */}
-                            <div className="p-6 border-b border-zinc-800 flex items-center justify-between">
+                            <div className="p-6 border-b border-zinc-200 flex items-center justify-between">
                                 <div>
                                     <h2 className="text-xl font-bold">Access Requests</h2>
                                     <p className="text-zinc-500 text-sm">
@@ -82,7 +82,7 @@ export default function PeepHoleModal({ isOpen, onClose }: PeepHoleModalProps) {
                                                 initial={{ opacity: 0, x: -10 }}
                                                 animate={{ opacity: 1, x: 0 }}
                                                 exit={{ opacity: 0, x: 10 }}
-                                                className="p-4 bg-black rounded-2xl border border-zinc-800"
+                                                className="p-4 bg-black rounded-2xl border border-zinc-200"
                                             >
                                                 <div className="flex items-start gap-4">
                                                     <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
@@ -124,7 +124,7 @@ export default function PeepHoleModal({ isOpen, onClose }: PeepHoleModalProps) {
 
                             {/* History Section */}
                             {requests.filter(r => r.status !== 'pending').length > 0 && (
-                                <div className="p-4 border-t border-zinc-800">
+                                <div className="p-4 border-t border-zinc-200">
                                     <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-600 mb-3">Recent Decisions</p>
                                     <div className="space-y-2">
                                         {requests

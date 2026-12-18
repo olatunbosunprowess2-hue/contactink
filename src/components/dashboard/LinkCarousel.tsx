@@ -26,12 +26,12 @@ export default function LinkCarousel({ links, onAdd }: LinkCarouselProps) {
                     onClick={onAdd}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="min-w-[280px] w-[320px] aspect-[4/5] rounded-[2.5rem] border-2 border-dashed border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/40 transition-all flex flex-col items-center justify-center gap-4 group"
+                    className="min-w-[280px] w-[320px] aspect-[4/5] rounded-[2.5rem] border-2 border-dashed border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 transition-all flex flex-col items-center justify-center gap-4 group"
                 >
-                    <div className="p-4 bg-zinc-900 rounded-2xl group-hover:bg-zinc-800 transition-colors">
-                        <PlusCircle size={32} className="text-zinc-500 group-hover:text-white" />
+                    <div className="p-4 bg-white rounded-2xl group-hover:bg-zinc-100 transition-colors">
+                        <PlusCircle size={32} className="text-zinc-500 group-hover:text-zinc-900" />
                     </div>
-                    <span className="text-zinc-500 font-bold group-hover:text-white">Create New Identity</span>
+                    <span className="text-zinc-500 font-bold group-hover:text-zinc-900">Create New Identity</span>
                 </motion.button>
             </div>
         </div>

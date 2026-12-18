@@ -94,7 +94,7 @@ export default function OnboardingWizard({ linkId, type, onComplete }: Onboardin
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white/90 backdrop-blur-md">
             <div className="w-full max-w-md p-8">
                 <div className="mb-8 text-center">
-                    <div className="w-16 h-16 mx-auto bg-gray-900 text-white rounded-2xl flex items-center justify-center mb-4 shadow-xl rotate-3">
+                    <div className="w-16 h-16 mx-auto bg-gray-900 text-zinc-900 rounded-2xl flex items-center justify-center mb-4 shadow-xl rotate-3">
                         {type === 'personal' && <User size={32} />}
                         {type === 'education' && <GraduationCap size={32} />}
                         {type === 'creator' && <Sparkles size={32} />}

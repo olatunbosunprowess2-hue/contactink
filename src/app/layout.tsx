@@ -3,7 +3,7 @@ import "./globals.css";
 import { StoreProvider } from "@/lib/StoreProvider";
 
 export const metadata: Metadata = {
-  title: "Numberink - One User, Many Faces",
+  title: "ContactInk - One Person, Separate Lives",
   description: "Your global identity layer. Control how the world sees you.",
 };
 

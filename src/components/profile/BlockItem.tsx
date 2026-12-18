@@ -17,6 +17,7 @@ import {
     AtSign,
     FileText,
     Sparkles,
+    Facebook,
     LucideIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -33,6 +34,7 @@ const BLOCK_ICONS: Record<BlockType, LucideIcon> = {
     social: AtSign,
     text: FileText,
     custom: Sparkles,
+    facebook: Facebook,
 };
 
 interface BlockItemProps {
@@ -52,7 +54,7 @@ export default function BlockItem({ type, label, value, privacy, onDelete, onTog
     return (
         <motion.div
             layout
-            className="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center gap-4 group"
+            className="p-4 rounded-2xl bg-white border border-zinc-200 flex items-center gap-4 group"
         >
             <div className="cursor-grab text-zinc-700 hover:text-zinc-500 transition-colors">
                 <GripVertical size={20} />

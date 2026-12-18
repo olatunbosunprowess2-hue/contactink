@@ -62,10 +62,10 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl"
+                className="bg-white/50 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl"
             >
                 <div className="text-center mb-8">
-                    <h2 className="text-3xl font-black text-white mb-2">
+                    <h2 className="text-3xl font-black text-zinc-900 mb-2">
                         {isLogin ? 'Welcome Back' : 'Join ContactInk'}
                     </h2>
                     <p className="text-zinc-400">
@@ -84,7 +84,7 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                                         type="text"
                                         required
                                         placeholder="Alex Chen"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                        className="w-full bg-white/70 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
                                         value={formData.fullName}
                                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                                     />
@@ -98,7 +98,7 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                                         type="text"
                                         required
                                         placeholder="alex"
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                        className="w-full bg-white/70 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
                                         value={formData.username}
                                         onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                                     />
@@ -115,7 +115,7 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                                 type="email"
                                 required
                                 placeholder="alex@example.com"
-                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                className="w-full bg-white/70 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             />
@@ -131,7 +131,7 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                                 required
                                 placeholder="••••••••"
                                 minLength={6}
-                                className="w-full bg-black/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-blue-500 transition-colors"
+                                className="w-full bg-white/70 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-zinc-900 focus:outline-none focus:border-blue-500 transition-colors"
                                 value={formData.password}
                                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                             />
@@ -163,7 +163,7 @@ export default function AuthForm({ onSuccess }: { onSuccess: () => void }) {
                 <div className="mt-6 text-center">
                     <button
                         onClick={() => setIsLogin(!isLogin)}
-                        className="text-sm text-zinc-400 hover:text-white transition-colors"
+                        className="text-sm text-zinc-400 hover:text-zinc-900 transition-colors"
                     >
                         {isLogin ? (
                             <>Don't have an account? <span className="font-bold underline decoration-zinc-700">Sign up</span></>

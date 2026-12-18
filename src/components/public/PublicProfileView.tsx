@@ -73,7 +73,7 @@ export default function PublicProfileView({ profile }: PublicProfileProps) {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans overflow-hidden relative">
+        <div className="min-h-screen bg-white text-zinc-900 font-sans overflow-hidden relative">
             {/* Background Gradient */}
             <div className={cn(
                 "fixed inset-0 pointer-events-none opacity-20 bg-gradient-to-b from-transparent to-black",
@@ -95,7 +95,7 @@ export default function PublicProfileView({ profile }: PublicProfileProps) {
                 <motion.div
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="w-32 h-32 rounded-3xl bg-black border-4 border-zinc-900 shadow-2xl flex items-center justify-center overflow-hidden"
+                    className="w-32 h-32 rounded-3xl bg-white border-4 border-zinc-900 shadow-2xl flex items-center justify-center overflow-hidden"
                 >
                     {profile.avatar_url ? (
                         <img src={profile.avatar_url} alt={profile.title} className="w-full h-full object-cover" />
@@ -118,7 +118,7 @@ export default function PublicProfileView({ profile }: PublicProfileProps) {
                     className={cn(
                         "w-full max-w-sm mt-8 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition-all",
                         isSaved
-                            ? "bg-green-500 text-white cursor-default"
+                            ? "bg-green-500 text-zinc-900 cursor-default"
                             : "bg-white text-black hover:bg-zinc-100"
                     )}
                 >
@@ -150,10 +150,10 @@ export default function PublicProfileView({ profile }: PublicProfileProps) {
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: idx * 0.05 }}
-                                className="block w-full bg-zinc-900/50 backdrop-blur-sm border border-zinc-800 p-4 rounded-xl flex items-center justify-between hover:bg-zinc-800/80 transition-all active:scale-[0.98]"
+                                className="block w-full bg-white/50 backdrop-blur-sm border border-zinc-200 p-4 rounded-xl flex items-center justify-between hover:bg-zinc-100/80 transition-all active:scale-[0.98]"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-black/50 flex items-center justify-center text-zinc-400">
+                                    <div className="w-10 h-10 rounded-full bg-white/70 flex items-center justify-center text-zinc-400">
                                         <Icon size={18} />
                                     </div>
                                     <div className="text-left">
