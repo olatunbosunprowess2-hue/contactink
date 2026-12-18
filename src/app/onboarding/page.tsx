@@ -9,6 +9,7 @@ import IdentitySetup from '@/components/onboarding/IdentitySetup';
 import { LinkType, ProfileSetupData } from '@/lib/types';
 import { Loader2 } from 'lucide-react';
 import { api } from '@/lib/api';
+import { isDemoMode, getDemoUser, saveDemoProfiles } from '@/lib/demo-auth';
 
 export default function OnboardingPage() {
     const router = useRouter();
@@ -20,6 +21,19 @@ export default function OnboardingPage() {
     useEffect(() => {
         // Initial Session Check
         const getSession = async () => {
+
+            if (isDemoMode) {
+
+                const demoUser = getDemoUser();
+
+                if (demoUser) { setUserId(demoUser.id); setStep(1); }
+
+                setLoading(false);
+
+                return;
+
+            }
+
             const { data: { session } } = await supabase.auth.getSession();
             if (session) {
                 setUserId(session.user.id);
@@ -28,6 +42,8 @@ export default function OnboardingPage() {
             setLoading(false);
         };
         getSession();
+
+        if (isDemoMode) return;
 
         // Listen for Auth Changes (Sign In, Sign Out, Token Refresh)
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -55,6 +71,25 @@ export default function OnboardingPage() {
     };
 
     const handleIdentityNext = async (updatedProfiles: ProfileSetupData[]) => {
+
+        if (isDemoMode) {
+
+            saveDemoProfiles(updatedProfiles.map((p, i) => ({
+
+                id: 'demo-profile-' + i, type: p.type, title: p.title,
+
+                slug: (p.title || p.type).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+
+                bio: p.description, blocks: p.blocks || [],
+
+            })));
+
+            router.push('/dashboard');
+
+            return;
+
+        }
+
         let currentUserId = userId;
 
         if (!currentUserId) {
