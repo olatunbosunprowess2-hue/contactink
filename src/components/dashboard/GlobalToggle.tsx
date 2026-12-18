@@ -12,7 +12,7 @@ interface GlobalToggleProps {
 
 export default function GlobalToggle({ isDark, onToggle }: GlobalToggleProps) {
     return (
-        <div className="flex items-center justify-between p-6 rounded-3xl bg-zinc-900 border border-zinc-800">
+        <div className="flex items-center justify-between p-6 rounded-3xl bg-white border border-zinc-200">
             <div className="flex items-center gap-4">
                 <div className={cn(
                     "p-3 rounded-2xl transition-colors duration-500",

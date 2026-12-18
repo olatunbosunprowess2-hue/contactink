@@ -43,6 +43,7 @@ export interface CardData {
     skills?: string[];
     cardType?: 'business' | 'personal' | 'creator';
     tagline?: string;
+    organization?: string;
     socials?: {
         instagram?: string;
         linkedin?: string;
@@ -69,6 +70,14 @@ const MATERIAL_PRESETS: Record<CardTemplate, {
         metalness: 0.1,
         roughness: 0.9,
         label: 'Minimal'
+    },
+    golden_tree: {
+        baseColor: '#1a2e1a',
+        textColor: '#f5e6c8',
+        accentColor: '#d4af37',
+        metalness: 0.6,
+        roughness: 0.35,
+        label: 'Golden Tree'
     },
     modern_orange: {
         baseColor: '#ffffff',

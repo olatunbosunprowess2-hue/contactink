@@ -89,7 +89,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
             >
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors mb-6"
+                    className="flex items-center gap-2 text-zinc-500 hover:text-zinc-900 transition-colors mb-6"
                 >
                     <ArrowLeft size={16} />
                     Back
@@ -112,7 +112,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
                             transition={{ delay: index * 0.1 }}
                             className={cn(
                                 "rounded-2xl border transition-all duration-300 overflow-hidden",
-                                isExpanded ? "bg-zinc-900/50 border-zinc-700" : "bg-black/30 border-zinc-800 hover:border-zinc-700"
+                                isExpanded ? "bg-white/50 border-zinc-300" : "bg-black/30 border-zinc-200 hover:border-zinc-300"
                             )}
                         >
                             <div
@@ -120,7 +120,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
                                 className="flex items-center justify-between p-4 cursor-pointer"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className={cn("p-2 rounded-lg bg-zinc-800 text-zinc-400")}>
+                                    <div className={cn("p-2 rounded-lg bg-zinc-100 text-zinc-400")}>
                                         <Icon size={20} />
                                     </div>
                                     <div>
@@ -137,7 +137,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: 'auto', opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        className="border-t border-zinc-800/50"
+                                        className="border-t border-zinc-200/50"
                                     >
                                         <div className="p-6 space-y-6">
                                             {/* Bio Field */}
@@ -146,7 +146,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
                                                     Bio / Description
                                                 </label>
                                                 <textarea
-                                                    className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50 min-h-[100px] resize-none"
+                                                    className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50 min-h-[100px] resize-none"
                                                     placeholder={`Tell people about your ${profile.type} self...`}
                                                     value={profile.description || ''}
                                                     onChange={(e) => updateProfile(profile.id, { description: e.target.value })}
@@ -162,7 +162,7 @@ export default function IdentitySetup({ initialProfiles, onBack, onNext }: Ident
                                                         </label>
                                                         <input
                                                             type="text"
-                                                            className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                                                            className="w-full bg-white border border-zinc-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                                                             placeholder={field.placeholder}
                                                             value={profile.blocks?.find(b => b.label === field.label)?.value || ''}
                                                             onChange={(e) => updateBlock(profile.id, field.label, e.target.value)}

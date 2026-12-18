@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ContactInk
 
-## Getting Started
+**One person. Separate lives.**
 
-First, run the development server:
+ContactInk is a global identity-separation product: keep your social life,
+work life, creator life and other parts of your life in separate contact
+profiles — each with its own details, visibility and controls — instead of
+giving everyone the same number and the same page.
+
+Unlike a link-in-bio page (one public page for followers), ContactInk is
+about *who can reach which version of you*: share a work profile with
+clients, a social profile with friends, a creator profile with your
+audience, and change or switch off any of them without touching the others.
+
+## Features
+
+- **Multiple identity profiles** — work, personal, creator and more, each
+  with its own slug, theme and contact blocks
+- **QR / link sharing** — share one profile at a time, no app needed to view
+- **Privacy controls** — approval-required profiles ("Velvet Rope"),
+  business hours, and Panic Mode to hide everything instantly
+- **Content blocks** — phone, email, WhatsApp, socials, links, files, payment
+- **Saved directory** — keep contacts you scan, with notes and tags
+- **Card studio** — design a shareable digital card for each identity
+
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4, Framer Motion, Lucide icons
+- Supabase (Postgres + Auth + Row Level Security) — see `supabase/schema.sql`
+- QR generation (`qrcode.react`), card export (`html-to-image`)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # add your Supabase URL + anon key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Supabase setup: create a project, run `supabase/schema.sql` in the SQL
+editor, and put `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+in `.env.local`. Row Level Security is enabled on every table; public access
+is limited to active, public profiles and their visible blocks. User records
+(including emails) are never publicly readable.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Screenshots
 
-## Learn More
+<!-- TODO: add screenshots — landing, dashboard, profile editor, public profile, card studio -->
+_Screenshots coming soon._
 
-To learn more about Next.js, take a look at the following resources:
+## Status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Portfolio / in-development project by Kehinde Olatunbosun
+(Prowess AI Studio). Product direction and plan: see `NEW_PLAN.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Known limits in this pass: parts of the app state still use local storage
+while the Supabase data layer is completed, and some privacy controls are
+UI-level until enforced server-side. Security policies in the schema are
+written to fail closed (private by default).

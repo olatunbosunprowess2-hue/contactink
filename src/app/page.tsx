@@ -3,238 +3,138 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Shield, Zap, Globe, ArrowRight, Lock, Fingerprint, Eye } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Shield, Clock, Lock, ArrowRight, Briefcase, Users, Sparkles, QrCode, Eye, EyeOff } from 'lucide-react';
 
-export default function LandingPage() {
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-80px' },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+};
+
+function IdentityCard({ icon: Icon, title, handle, accent, rows, className = '' }: {
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  title: string; handle: string; accent: string; rows: string[]; className?: string;
+}) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-white selection:bg-blue-500/30">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-black text-sm">
-              N
-            </div>
-            <span className="text-lg font-bold tracking-tight">Numberink</span>
-          </div>
-          <Link
-            href="/onboarding"
-            className="px-5 py-2 bg-white hover:bg-zinc-100 text-black rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
-          >
-            Get Started
-          </Link>
+    <div className={`rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)] ring-1 ring-black/5 ${className}`}>
+      <div className="flex items-center gap-4">
+        <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${accent}`}>
+          <Icon size={22} className="text-white" />
         </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="relative pt-32 pb-24 overflow-hidden">
-        {/* Glows */}
-        <div className="absolute top-20 left-1/4 w-[500px] h-[500px] bg-blue-600/20 blur-[150px] rounded-full" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-purple-600/15 blur-[130px] rounded-full" />
-
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-widest text-zinc-400 mb-8">
-              <Zap size={14} className="text-yellow-400" />
-              One Number. Many Identities.
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-[1.1]">
-              Control How The<br />
-              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                World Sees You
-              </span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-              Create dynamic profiles for work, personal life, and everything in between.
-              Choose who sees what, when, and how.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/onboarding"
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-400 hover:to-purple-400 text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-purple-500/20"
-              >
-                Create Your First Identity
-                <ArrowRight size={20} />
-              </Link>
-              <Link
-                href="/dashboard"
-                className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-2xl font-bold text-lg transition-all"
-              >
-                View Dashboard
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* Floating Cards Preview */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.7 }}
-            className="relative mt-20 mx-auto max-w-md"
-          >
-            <div className="relative">
-              {/* Card Stack */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -left-4 -top-4 w-full h-full bg-purple-500/20 rounded-3xl border border-purple-500/20 backdrop-blur"
-              />
-              <motion.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-                className="absolute -left-2 -top-2 w-full h-full bg-blue-500/20 rounded-3xl border border-blue-500/20 backdrop-blur"
-              />
-              <div className="relative p-6 rounded-3xl bg-zinc-900/80 border border-zinc-800 backdrop-blur-xl">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-xl font-black">
-                    J
-                  </div>
-                  <div>
-                    <p className="font-bold">John's Work</p>
-                    <p className="text-xs text-zinc-500 font-mono">#58291</p>
-                  </div>
-                  <div className="ml-auto flex items-center gap-1">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs text-emerald-400">Live</span>
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="p-3 rounded-xl bg-white/5 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">📞</div>
-                    <span className="text-sm">Call Me</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/5 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">✉️</div>
-                    <span className="text-sm">Email</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+        <div className="text-left">
+          <p className="font-semibold tracking-tight text-zinc-900">{title}</p>
+          <p className="text-sm text-zinc-500">{handle}</p>
         </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-24 relative">
-        <div className="max-w-5xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-black mb-4">
-              Privacy That Works For You
-            </h2>
-            <p className="text-zinc-500 max-w-xl mx-auto">
-              Professional features designed to give you complete control over your digital presence.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <FeatureCard
-              icon={Shield}
-              title="Velvet Rope"
-              description="Require approval before strangers can view your profile. You control the guest list."
-              gradient="from-purple-500 to-pink-500"
-            />
-            <FeatureCard
-              icon={Eye}
-              title="Business Hours"
-              description="Automatically disable calls and messages outside your working hours."
-              gradient="from-blue-500 to-cyan-500"
-            />
-            <FeatureCard
-              icon={Lock}
-              title="Panic Mode"
-              description="One tap to instantly hide all your profiles from the world. Instant privacy."
-              gradient="from-red-500 to-orange-500"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 relative">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="p-12 rounded-[2rem] bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-[80px] rounded-full" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-purple-500/10 blur-[60px] rounded-full" />
-
-            <div className="relative">
-              <Fingerprint className="mx-auto mb-6 text-blue-400" size={48} />
-              <h2 className="text-3xl font-black mb-4">Ready to Take Control?</h2>
-              <p className="text-zinc-400 mb-8 max-w-md mx-auto">
-                Join thousands who have taken back control of their digital identity.
-              </p>
-              <Link
-                href="/onboarding"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black rounded-2xl font-bold text-lg hover:scale-105 active:scale-95 transition-all"
-              >
-                Start Free
-                <ArrowRight size={20} />
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 border-t border-zinc-900">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded flex items-center justify-center font-black text-[10px]">
-              N
-            </div>
-            <span className="text-sm font-bold">Numberink</span>
-            <span className="text-zinc-600 text-sm">© 2026</span>
-          </div>
-          <div className="flex items-center gap-6 text-xs text-zinc-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-      </footer>
+        <span className="ml-auto flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" /> Live
+        </span>
+      </div>
+      <div className="mt-5 space-y-2">
+        {rows.map((r) => (
+          <div key={r} className="rounded-2xl bg-zinc-50 px-4 py-3 text-left text-sm font-medium text-zinc-700 ring-1 ring-black/5">{r}</div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function FeatureCard({ icon: Icon, title, description, gradient }: {
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-  title: string;
-  description: string;
-  gradient: string;
-}) {
+export default function LandingPage() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -5 }}
-      className="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-all group"
-    >
-      <div className={cn(
-        "w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center mb-4",
-        gradient
-      )}>
-        <Icon size={22} />
-      </div>
-      <h3 className="text-lg font-bold mb-2">{title}</h3>
-      <p className="text-zinc-500 text-sm leading-relaxed">{description}</p>
-    </motion.div>
+    <div className="min-h-screen bg-[#f5f5f7] font-sans text-zinc-900 antialiased selection:bg-blue-100">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-zinc-900 text-sm font-bold text-white">C</div>
+            <span className="text-lg font-semibold tracking-tight">ContactInk</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link href="/dashboard" className="hidden text-sm font-medium text-zinc-600 transition hover:text-zinc-900 sm:block">Dashboard</Link>
+            <Link href="/onboarding" className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700 active:scale-95">Get started</Link>
+          </div>
+        </div>
+      </nav>
+
+      <section className="relative overflow-hidden pt-40 pb-24">
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-blue-200/50 via-purple-200/40 to-pink-200/40 blur-3xl" />
+        <div className="relative mx-auto max-w-4xl px-6 text-center">
+          <motion.p {...fadeUp} className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">One person. Separate lives.</motion.p>
+          <motion.h1 {...fadeUp} className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
+            Your work life,<br />social life and creator life —<br />
+            <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent">beautifully separate.</span>
+          </motion.h1>
+          <motion.p {...fadeUp} className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-zinc-500 md:text-xl">
+            ContactInk gives each part of your life its own contact profile. Share the right one, with the right people, and switch any of them off in a tap. No one gets everything by default.
+          </motion.p>
+          <motion.div {...fadeUp} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link href="/onboarding" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 active:scale-95">
+              Create your first identity <ArrowRight size={18} />
+            </Link>
+            <Link href="/dashboard" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-semibold text-zinc-900 ring-1 ring-black/10 transition hover:bg-zinc-50 active:scale-95">View dashboard</Link>
+          </motion.div>
+          <motion.div {...fadeUp} className="relative mx-auto mt-20 grid max-w-4xl gap-5 sm:grid-cols-3">
+            <IdentityCard icon={Briefcase} title="Work" handle="contactink/you-work" accent="bg-emerald-500" rows={['Work email', 'LinkedIn', 'Book a call']} className="sm:translate-y-6" />
+            <IdentityCard icon={Users} title="Social" handle="contactink/you" accent="bg-blue-500" rows={['WhatsApp', 'Instagram', 'Phone']} />
+            <IdentityCard icon={Sparkles} title="Creator" handle="contactink/you-creates" accent="bg-pink-500" rows={['YouTube', 'TikTok', 'Brand enquiries']} className="sm:translate-y-6" />
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="bg-white py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
+            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Share less.<br />Control more.</h2>
+            <p className="mt-5 text-lg text-zinc-500">Three simple ideas, designed to feel effortless.</p>
+          </motion.div>
+          <div className="mt-16 grid gap-5 md:grid-cols-3">
+            {[
+              { icon: QrCode, title: 'One profile per life', body: 'Work, social, creator, dating, gaming — each identity has its own link, QR code and contact details.', tint: 'bg-blue-50 text-blue-600' },
+              { icon: Eye, title: 'You approve who sees it', body: 'Velvet Rope mode means strangers request access first. Business hours pause your work profile when the day ends.', tint: 'bg-purple-50 text-purple-600' },
+              { icon: EyeOff, title: 'Panic Mode, one tap', body: 'Need privacy right now? Hide every profile instantly, and bring them back when you are ready.', tint: 'bg-rose-50 text-rose-600' },
+            ].map((f) => (
+              <motion.div key={f.title} {...fadeUp} className="rounded-[28px] bg-[#f5f5f7] p-8 ring-1 ring-black/5">
+                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}><f.icon size={22} /></div>
+                <h3 className="mt-6 text-xl font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-3 leading-relaxed text-zinc-500">{f.body}</p>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div {...fadeUp} className="mt-5 grid gap-10 rounded-[28px] bg-zinc-900 p-10 text-white md:grid-cols-3 md:p-14">
+            {[
+              { icon: Shield, title: 'Private by default', body: 'Your account details are never publicly readable. Only profiles you publish can be seen.' },
+              { icon: Clock, title: 'Hours that respect you', body: 'Work contacts reach you at work. Evenings belong to your other lives.' },
+              { icon: Lock, title: 'No app needed to view', body: 'Anyone you share with opens your profile in their browser — clean, fast, no sign-up.' },
+            ].map((f) => (
+              <div key={f.title}>
+                <f.icon size={26} className="text-blue-400" />
+                <h3 className="mt-5 text-lg font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-2 leading-relaxed text-zinc-400">{f.body}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-28">
+        <motion.div {...fadeUp} className="mx-auto max-w-3xl px-6 text-center">
+          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Ready to separate<br />your lives?</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-500">Keep your work, social and creator lives separate — and decide who reaches which you.</p>
+          <Link href="/onboarding" className="mt-10 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-9 py-4 text-base font-semibold text-white transition hover:bg-zinc-700 active:scale-95">
+            Start free <ArrowRight size={18} />
+          </Link>
+        </motion.div>
+      </section>
+
+      <footer className="border-t border-black/5 bg-white py-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
+          <div className="flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-zinc-900 text-xs font-bold text-white">C</div>
+            <span className="text-sm font-semibold">ContactInk</span>
+            <span className="text-sm text-zinc-400">© 2026</span>
+          </div>
+          <p className="text-sm text-zinc-400">One person. Separate lives.</p>
+        </div>
+      </footer>
+    </div>
   );
 }

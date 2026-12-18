@@ -27,7 +27,7 @@ export default function BlockEditor({ blocks, onAddBlock, onDeleteBlock, onToggl
                     <button
                         key={item.type}
                         onClick={() => onAddBlock(item.type as BlockType)}
-                        className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all group"
+                        className="flex flex-col items-center gap-2 p-4 rounded-2xl bg-white border border-zinc-200 hover:border-zinc-300 transition-all group"
                     >
                         <item.icon size={20} className="text-zinc-500 group-hover:text-blue-500 transition-colors" />
                         <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">{item.label}</span>
@@ -45,7 +45,7 @@ export default function BlockEditor({ blocks, onAddBlock, onDeleteBlock, onToggl
                     />
                 ))}
                 {blocks.length === 0 && (
-                    <div className="py-12 text-center rounded-3xl border-2 border-dashed border-zinc-800">
+                    <div className="py-12 text-center rounded-3xl border-2 border-dashed border-zinc-200">
                         <p className="text-zinc-500 text-sm">No content blocks yet. Add one above!</p>
                     </div>
                 )}

@@ -44,12 +44,12 @@ export default function ShareModal({ isOpen, onClose, profile }: ShareModalProps
                         initial={{ scale: 0.95, opacity: 0, y: 20 }}
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.95, opacity: 0, y: 20 }}
-                        className="relative w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl"
+                        className="relative w-full max-w-sm bg-white border border-zinc-200 rounded-3xl overflow-hidden shadow-2xl"
                     >
                         {/* Header */}
-                        <div className="p-4 flex items-center justify-between border-b border-zinc-800">
+                        <div className="p-4 flex items-center justify-between border-b border-zinc-200">
                             <h3 className="font-bold text-lg">Share Profile</h3>
-                            <button onClick={onClose} className="p-2 hover:bg-zinc-800 rounded-full transition-colors">
+                            <button onClick={onClose} className="p-2 hover:bg-zinc-100 rounded-full transition-colors">
                                 <X size={20} />
                             </button>
                         </div>
@@ -97,12 +97,12 @@ export default function ShareModal({ isOpen, onClose, profile }: ShareModalProps
                             <div className="grid grid-cols-2 gap-3 w-full">
                                 <button
                                     onClick={handleCopy}
-                                    className="flex flex-col items-center justify-center gap-2 p-4 bg-zinc-800 hover:bg-zinc-700 rounded-2xl transition-colors"
+                                    className="flex flex-col items-center justify-center gap-2 p-4 bg-zinc-100 hover:bg-zinc-700 rounded-2xl transition-colors"
                                 >
                                     <Copy size={24} className="text-blue-400" />
                                     <span className="text-sm font-medium">Copy Link</span>
                                 </button>
-                                <button className="flex flex-col items-center justify-center gap-2 p-4 bg-zinc-800 hover:bg-zinc-700 rounded-2xl transition-colors">
+                                <button className="flex flex-col items-center justify-center gap-2 p-4 bg-zinc-100 hover:bg-zinc-700 rounded-2xl transition-colors">
                                     <Share2 size={24} className="text-purple-400" />
                                     <span className="text-sm font-medium">Native Share</span>
                                 </button>
@@ -110,7 +110,7 @@ export default function ShareModal({ isOpen, onClose, profile }: ShareModalProps
                         </div>
 
                         {/* Footer (3D Teaser) */}
-                        <div className="p-4 bg-gradient-to-r from-blue-900/20 to-purple-900/20 text-center border-t border-zinc-800">
+                        <div className="p-4 bg-gradient-to-r from-blue-900/20 to-purple-900/20 text-center border-t border-zinc-200">
                             <p className="text-xs text-zinc-400">
                                 3D Card Studio coming soon...
                             </p>

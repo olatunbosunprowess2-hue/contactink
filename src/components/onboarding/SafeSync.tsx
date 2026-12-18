@@ -75,7 +75,7 @@ export default function SafeSync({ onBack, onFinish }: SafeSyncProps) {
                 <h1 className="text-4xl font-bold mb-4 tracking-tight leading-tight">Safe Sync</h1>
                 <p className="text-zinc-400 text-lg mb-10 leading-relaxed">
                     Want friends to find you? Upload a list of phone numbers (one per line).
-                    <span className="block mt-2 font-medium text-zinc-300">We only store SHA-256 hashes locally. Numbers never leave your device.</span>
+                    <span className="block mt-2 font-medium text-zinc-600">We only store SHA-256 hashes locally. Numbers never leave your device.</span>
                 </p>
 
                 <div className="space-y-4 mb-12">
@@ -94,7 +94,7 @@ export default function SafeSync({ onBack, onFinish }: SafeSyncProps) {
                                 className={cn(
                                     "w-full py-4 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 transition-all duration-300",
                                     isSyncing
-                                        ? "bg-zinc-800 text-zinc-500 cursor-wait"
+                                        ? "bg-zinc-100 text-zinc-500 cursor-wait"
                                         : "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20"
                                 )}
                             >
@@ -124,7 +124,7 @@ export default function SafeSync({ onBack, onFinish }: SafeSyncProps) {
 
                     <button
                         onClick={handleFinish}
-                        className="w-full py-4 rounded-2xl font-semibold text-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-all duration-300"
+                        className="w-full py-4 rounded-2xl font-semibold text-lg bg-white border border-zinc-200 text-zinc-400 hover:text-zinc-900 hover:border-zinc-300 transition-all duration-300"
                     >
                         {isDone ? "Go to Dashboard" : "Skip for now"}
                     </button>

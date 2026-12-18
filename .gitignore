@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local debug / scratch (never commit)
+debug-*.js
+tsc_output.txt
+*.ps1
+
+!.env.example

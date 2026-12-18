@@ -23,7 +23,7 @@ export default function Sidebar() {
     ];
 
     return (
-        <aside className="w-64 h-screen fixed left-0 top-0 bg-black/50 border-r border-zinc-800 backdrop-blur-xl hidden md:flex flex-col z-50">
+        <aside className="w-64 h-screen fixed left-0 top-0 bg-white/70 border-r border-zinc-200 backdrop-blur-xl hidden md:flex flex-col z-50">
             <div className="p-6 border-b border-zinc-900">
                 <div className="flex items-center gap-2 font-bold text-xl tracking-tighter">
                     <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">C</div>
@@ -40,7 +40,7 @@ export default function Sidebar() {
                             "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium",
                             pathname === item.href
                                 ? "bg-white text-black shadow-lg"
-                                : "text-zinc-500 hover:text-white hover:bg-zinc-900"
+                                : "text-zinc-500 hover:text-zinc-900 hover:bg-white"
                         )}
                     >
                         <item.icon size={20} />

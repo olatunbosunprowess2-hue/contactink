@@ -117,17 +117,17 @@ export default function StudioPage() {
     // Prepare card data
     const cardData: CardData = {
         name: identity.title,
-        companyName: 'Numberink Inc.',
+        companyName: 'ContactInk',
         jobTitle: identity.type === 'personal' ? 'Personal' :
             identity.type === 'education' ? 'Professional' : 'Creator',
         cardType: identity.type === 'personal' ? 'personal' : identity.type === 'creator' ? 'creator' : 'business',
-        email: 'hello@numberink.app',
+        email: 'hello@contactink.app',
         phone: '+1 (555) 000-0000',
-        website: 'www.numberink.app',
+        website: 'www.contactink.app',
         ghostId: identity.ghostId,
         slug: identity.slug,
         themeColor: identity.themeColor || '#3b82f6',
-        profileUrl: `https://numberink.app/${identity.slug}`,
+        profileUrl: `https://contactink.app/${identity.slug}`,
         layout: identity.layout || 'professional',
         socials
     };
@@ -199,7 +199,7 @@ export default function StudioPage() {
 
                     <div className="flex items-center gap-2">
                         <Sparkles size={20} className="text-purple-500" />
-                        <h1 className="font-bold text-gray-900">Numberink Studio</h1>
+                        <h1 className="font-bold text-gray-900">ContactInk Studio</h1>
                     </div>
 
                     <div className="w-20" /> {/* Spacer */}

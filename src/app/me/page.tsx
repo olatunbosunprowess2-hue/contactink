@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
     ArrowLeft, Plus, Edit3, MoreHorizontal, Archive, Trash2, Share2, Eye,
-    User, GraduationCap, Sparkles, Briefcase, LucideIcon
+    User, GraduationCap, Sparkles, Briefcase, Heart, Users, Music, Gamepad2, Code2, LucideIcon
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/lib/StoreProvider';
@@ -15,6 +15,12 @@ const TYPE_CONFIG: Record<LinkType, { label: string; icon: LucideIcon; color: st
     personal: { label: 'Personal', icon: User, color: 'text-blue-600', bgColor: 'bg-blue-100' },
     education: { label: 'Education', icon: GraduationCap, color: 'text-teal-600', bgColor: 'bg-teal-100' },
     creator: { label: 'Creator', icon: Sparkles, color: 'text-pink-600', bgColor: 'bg-pink-100' },
+    business: { label: 'Work', icon: Briefcase, color: 'text-emerald-600', bgColor: 'bg-emerald-100' },
+    dating: { label: 'Dating', icon: Heart, color: 'text-rose-600', bgColor: 'bg-rose-100' },
+    social: { label: 'Social', icon: Users, color: 'text-sky-600', bgColor: 'bg-sky-100' },
+    music: { label: 'Music', icon: Music, color: 'text-violet-600', bgColor: 'bg-violet-100' },
+    gamer: { label: 'Gaming', icon: Gamepad2, color: 'text-indigo-600', bgColor: 'bg-indigo-100' },
+    developer: { label: 'Developer', icon: Code2, color: 'text-zinc-700', bgColor: 'bg-zinc-200' },
     other: { label: 'Custom', icon: MoreHorizontal, color: 'text-purple-600', bgColor: 'bg-purple-100' },
 };
 
@@ -127,7 +133,7 @@ export default function MePage() {
                     </div>
                     <button
                         onClick={() => router.push('/dashboard')}
-                        className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-black transition-colors shadow-md"
+                        className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-zinc-900 rounded-xl font-bold text-sm hover:bg-white transition-colors shadow-md"
                     >
                         <Plus size={16} />
                         New Profile

@@ -116,14 +116,14 @@ export default function OnboardingPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center text-white">
+            <div className="min-h-screen bg-white flex items-center justify-center text-zinc-900">
                 <Loader2 className="animate-spin text-zinc-500" size={32} />
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-black text-white selection:bg-blue-500/30 font-sans">
+        <div className="min-h-screen bg-white text-white selection:bg-blue-500/30 font-sans">
             <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900 via-black to-black -z-10" />
 
             <div className="pt-20 pb-12">
